@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voz que Escuta — interrumpe a tu bot en plena respuesta</title>
+<meta name="description" content="Crea un bot que deja de hablar cuando empiezas a hablar. Compara la conversación en la app, la API de voz y el prototipo local.">
+<meta property="og:title" content="Voz que Escuta">
+<meta property="og:description" content="Aprende a interrumpir respuestas de voz. Gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/voz-que-escuta/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/voz-que-escuta/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/voz-que-escuta/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/voz-que-escuta/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+.voz-part .linha{padding:.72rem;margin:.35rem 0;border:1px solid var(--line);border-radius:.5rem}.voz-part .linha.cur{background:#1c3c42;color:white}.voz-part.app .linha{max-width:85%;background:#132933;color:white}.voz-part.app .linha:nth-child(odd){margin-left:auto}.voz-part.api .linha{display:flex;border-left:4px solid #22d3ee}.voz-part.onda b{color:#22d3ee;letter-spacing:.13em}
+/* só as cenas deste guia */
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🎙️ Voz que Escuta</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#jeitos">3 formas</a><a href="#importantes">Preguntas</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Voz que Escuta</span> <span class="esp">Interrupción en conversaciones con IA</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Tu bot sigue hablando.</span> <span class="l">Quieres corregirlo.</span> <span class="l">Haz que te escuche.</span></span>
+</h1>
+<p class="lead">Pediste que fuera el martes y el bot entendió que era el viernes. Con Voz que Escuta, armas un prototipo que deja de hablar al detectar tu voz, escucha la corrección y responde a la instrucción actualizada.</p>
+</div>
+<figure class="f2"><img alt="Banner de Voz que Escuta" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
+<a class="btn ghost" href="#jeitos">Comparar las opciones</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Guía y kit gratis.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Pruebas en tu equipo sin cuenta ni clave.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>En la prueba, Fish TTS entregó los primeros bytes de audio en 1,25 s.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Micrófono y audífonos sobre una mesa de trabajo de audio" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">En una frase</p>
+<p class="frase"><strong>Quieres corregir al bot mientras todavía está hablando.</strong> Este kit gratuito incluye tres cosas:</p>
+<ul class="tres-j">
+<li>un prototipo local que interrumpe la respuesta según el nivel de sonido del micrófono;</li>
+<li>un entorno de pruebas para medir cuándo se corta el audio y cuándo empieza la nueva respuesta;</li>
+<li>una guía para elegir entre una app, una API y la ejecución local.</li>
+</ul>
+<p class="mut">Para conversar con el prototipo, necesitas una computadora con Linux, micrófono, audífonos y los motores de voz locales ya instalados.</p>
+<h2 style="margin-top:44px">Qué es la interrupción por voz</h2>
+<p class="sub">Cuando empiezas a hablar, el programa corta el audio, graba tu corrección hasta detectar una pausa y transcribe lo que escuchó. Este funcionamiento local se llama semidúplex porque el programa espera a terminar de escuchar antes de responder.</p>
+
+<p class="analogia"><b>Como en el día a día:</b> en una llamada dices “un momento” para corregir la fecha. La otra persona deja de hablar, escucha la corrección y retoma la conversación.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quién</p>
+<h2>Es para ti si…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Teléfono con una conversación por voz" class="quem-img" height="507" loading="lazy" src="../assets/quem-app.jpg" width="760"/>
+<h3>Quieres probar la conversación</h3>
+<p>Prueba corregir una fecha en medio de la respuesta antes de decidir si necesitas crear una integración.</p>
+<p class="usa">Usa el mapa de decisión</p></article>
+<article class="pub"><img alt="Interfaz de audio y audífonos en el banco de pruebas" class="quem-img" height="507" loading="lazy" src="../assets/quem-teste.jpg" width="760"/>
+<h3>Quieres medir el corte</h3>
+<p>Compara el momento en que el programa detecta la voz con el momento en que se detiene la reproducción.</p>
+<p class="usa">Usa el banco de pruebas de audio</p></article>
+<article class="pub"><img alt="Micrófono cerca de los parlantes" class="quem-img" height="507" loading="lazy" src="../assets/quem-agente.jpg" width="760"/>
+<h3>Ya manejas un asistente</h3>
+<p>Dale una corrección breve al agente de prueba y verifica qué entendió antes de hacer la prueba cerca de un parlante.</p>
+<p class="usa">Usa el prototipo local</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Banner con las rutas de voz" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo funciona</p>
+<h2>Cómo escucha el prototipo en 3 pasos</h2>
+<p class="sub">Prueba decir “cambia el viernes por el martes” mientras tu bot está respondiendo.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Hablas en medio de la respuesta</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Usa audífonos y habla al micrófono mientras el bot todavía está reproduciendo la respuesta anterior.</p></div>
+<p class="porque"><span>Por qué</span> Los audífonos ayudan a separar tu voz del sonido del bot.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>El programa corta el audio</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>El programa mide la intensidad del sonido en intervalos cortos. Corta el audio si el sonido del micrófono supera el umbral durante el tiempo mínimo.</p></div>
+<p class="porque"><span>Por qué</span> Un golpe breve puede durar menos del tiempo mínimo de detección.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>El bot responde a la corrección</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Después de una pausa, Whisper transcribe la corrección y el agente responde. Chatterbox genera la voz por partes.</p></div>
+<div class="quem"><span class="tag">Tú</span><p>Escucha la nueva respuesta y comprueba si menciona el día correcto.</p></div>
+<p class="porque"><span>Por qué</span> El corte y la nueva respuesta ocurren en momentos distintos. El informe mide ambos.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Las 3 opciones</p>
+<h2>¿Qué tipo de conversación quieres crear?</h2>
+<p class="sub">Las escenas muestran dónde se escucha el audio. Usa la tabla para elegir qué probar primero.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan voz-part onda" data-cena="3"><div class="ctl"><span>Interrupción en el prototipo local</span><button data-btn="" type="button">Pausar</button></div><div class="linha" data-at="0"><b>▂ ▃ ▅ ▇ ▆ ▃</b> Entra tu audio</div><div class="linha" data-at="1">■ La reproducción se detiene</div><div class="linha" data-at="2">● El bot recibe la corrección</div></div>
+<div class="jl-txt">
+<p class="num">Opción 1</p>
+<h3>Usar el prototipo en tu computadora</h3>
+<p class="bom">Tú decides a partir de qué nivel de sonido se detiene la reproducción.</p>
+<p>El prototipo detecta el sonido y usa inemavox para transcribir y generar voz. En el entorno de pruebas puedes comprobar cómo cambia el turno de palabra con un archivo de audio o con componentes simulados.</p>
+<p class="analogia">Es como soltar el botón de reproducción cuando alguien empieza a hablar a tu lado.</p>
+<ul class="chips"><li>Audífonos</li><li>Medición local</li><li>Sin clave</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan voz-part app" data-cena="3"><div class="ctl"><span>Conversación en el celular</span><button data-btn="" type="button">Pausar</button></div><div class="linha" data-at="0">▯ La app abre la conversación</div><div class="linha" data-at="1">✦ La app responde</div><div class="linha" data-at="2">↳ Interrumpes al hablar</div></div>
+<div class="jl-txt">
+<p class="num">Opción 2</p>
+<h3>Conversar en la app</h3>
+<p class="bom">Puedes probar la interrupción sin crear un bot.</p>
+<p>La ayuda de Google explica cómo interrumpir a Gemini Live en el celular. Tu cuenta y tu celular deben cumplir los requisitos de la app. Revisa si está disponible en tu cuenta.</p>
+<p class="analogia">Es como probar una llamada de voz antes de comprar equipo para grabar.</p>
+<ul class="chips"><li>Cuenta de Google</li><li>App de Gemini</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan voz-part api" data-cena="3"><div class="ctl"><span>Audio por API</span><button data-btn="" type="button">Pausar</button></div><div class="linha" data-at="0">↑ El cliente envía el audio</div><div class="linha" data-at="1">⇄ El servicio detecta el cambio de turno</div><div class="linha" data-at="2">↓ La respuesta llega en audio</div></div>
+<div class="jl-txt">
+<p class="num">Opción 3</p>
+<h3>Integrar por API</h3>
+<p class="bom">Puedes incorporar la conversación a tu propio producto.</p>
+<p>Fish Duplex detecta los turnos de palabra y lee en voz alta el texto que envía tu agente. Fish Realtime y OpenAI Realtime reciben audio y responden con audio. Revisa las condiciones de la API antes de conectarte.</p>
+<p class="analogia">Es como conectar tu propia interfaz a una central de voz.</p>
+<ul class="chips"><li>Credencial de API</li><li>Integración propia</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Local</th><th>App</th><th>API</th></tr></thead>
+<tbody>
+<tr><th>Cuándo elegirla</th><td>para medir cuándo se detiene la reproducción y ajustar el nivel de sonido que la detiene en tu computadora</td><td>para probar la interrupción en el momento</td><td>para incorporar la conversación a tu producto</td></tr>
+<tr><th>Dónde funciona</th><td>en tu computadora</td><td>en la app del proveedor</td><td>en el servicio de voz y en tu cliente</td></tr>
+<tr><th>Qué hacer</th><td>usar el entorno de pruebas antes de probar con el micrófono</td><td>abrir Live e intentar corregir una frase</td><td>estimar el consumo y probar con un audio corto</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Preguntas importantes</p>
+<h2>Qué cambia en el micrófono y en la cuenta</h2>
+<div class="questao">
+<h3 class="q-tit">1. ¿El bot puede oír su propia voz?</h3><img class="quem-img" style="max-width:480px;margin:1rem 0" loading="lazy" src="../assets/quem-agente.jpg" alt="Micrófono junto a los altavoces"/>
+<p class="sub">Sí. El detector mide la intensidad del sonido. Un altavoz cerca del micrófono puede interrumpir la respuesta aunque estés en silencio.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Usa audífonos en la primera prueba</h3>
+<p>Empieza en un lugar tranquilo. Escucha la respuesta con audífonos y anota las interrupciones que ocurran mientras estás en silencio.</p>
+<p class="medido">Anota esas interrupciones junto con la latencia.</p>
+</div>
+<div class="bloco">
+<h3>Reúne ejemplos breves</h3>
+<p class="mut">Intenta corregir algo en voz baja y repite la prueba con el mismo volumen de salida.</p>
+<div class="msgs">
+<p class="msg">“Cambia la cita al martes.”</p>
+<p class="msg">“Repite la última frase.”</p>
+</div>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> si el micrófono está cerca del altavoz durante una llamada, capta las voces que salen por ese altavoz.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit">2. ¿Mi suscripción incluye acceso a la API?</h3><img class="quem-img" style="max-width:480px;margin:1rem 0" loading="lazy" src="../assets/quem-teste.jpg" alt="Interfaz de audio para una prueba de integración"/>
+<p class="sub">El acceso a Gemini Live en la app y el acceso a una API para tu producto tienen condiciones distintas. Revisa la página de tu plan y la documentación del proveedor.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Qué revisar</h3>
+<ul class="lista sim">
+<li><div><strong>Tu cuenta en la app</strong><span>confirma que aparezca el botón “Live” y que la interrupción por voz esté activa.</span></div></li>
+<li><div><strong>La credencial de tu bot</strong><span>revisa los permisos, el saldo y las condiciones antes de usar la API por primera vez.</span></div></li>
+<li><div><strong>La voz de la biblioteca</strong><span>elige una voz de la biblioteca que tengas permiso de usar en la prueba.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Qué requiere autorización</h3>
+<ul class="lista">
+<li><div><strong>Clonar la voz de otra persona</strong><span>necesitas su consentimiento para usar sus grabaciones e imitar su identidad.</span></div></li>
+<li><div><strong>Enviar grabaciones reales de usuarios</strong><span>lee las condiciones del servicio y define adónde se enviará la grabación.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> poder usar una app en el celular no te da automáticamente una clave para otro programa.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Para usar el kit local</p>
+<h2>Qué necesitas para empezar</h2>
+<p class="sub"><strong>Puedes leer la comparación en tu celular.</strong> <a href="#jeitos">Compara las opciones de voz</a>.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Qué necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>Para la prueba local</strong><span>usa Linux y las dependencias que indica el README.</span></div></li>
+<li><div><strong>Para escuchar y hablar con el prototipo</strong><span>instala inemavox en tu equipo y ten a mano un micrófono y audífonos.</span></div></li>
+<li><div><strong>Para probar Fish</strong><span>usa la opción correspondiente con una clave de Fish Audio autorizada para la prueba.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>El kit no promete</h3>
+<ul class="lista">
+<li><div><strong>Filtrar todo el ruido de fondo</strong><span>un ruido fuerte y sostenido puede interrumpir la voz aunque no quieras.</span></div></li>
+<li><div><strong>Obtener los mismos tiempos en cualquier equipo</strong><span>los tiempos dependen del dispositivo, la red y los motores de voz.</span></div></li>
+<li><div><strong>Copiar una voz</strong><span>los ejemplos usan voces ya disponibles y respetan el consentimiento.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">En la práctica</p>
+<h2>Haz la primera prueba</h2>
+<ol class="tres">
+<li><p>Abre Codex o Claude Code en una carpeta tuya.</p></li>
+<li><p>Pega la instrucción y pide que te explique las opciones con palabras sencillas.</p></li>
+<li><p>Ejecuta el banco de pruebas sin clave y fíjate en qué momento se produce la detección y cuándo empieza la respuesta.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>Puedes copiar la instrucción completa.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Lee el README y el PLAYBOOK del repositorio https://github.com/inematds/voz-que-escuta. Muestra las tres opciones de uso: local, con la aplicación y mediante la API. Ejecuta las pruebas sin GPU y el banco de pruebas simulado según el README. Explica el punto de corte y cuándo empieza la respuesta. Antes de habilitar el micrófono o la conexión a la red, muestra a qué va a acceder el programa.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Solo quieres entender cómo funciona, sin instalar nada?</h3><p class="mut">Lee la comparación de opciones de arriba.</p></div>
+<div class="bloco"><h3>¿Dónde lo descargas?</h3><p class="mut">Descarga el código y sigue las instrucciones del README. Encuentra el repositorio en <a href="https://github.com/inematds/voz-que-escuta" target="_blank" rel="noopener">github.com/inematds/voz-que-escuta</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y los archivos están en el <a href="https://github.com/inematds/voz-que-escuta/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Para armarlo desde cero, consulta la <a href="https://github.com/inematds/voz-que-escuta/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">guía de implementación</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Mira el proyecto en video</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Qué se midió en la prueba</h2>
+<div class="numeros">
+<div class="numero"><b>1,25 s</b><span>hasta recibir los primeros bytes de audio PCM de Fish TTS en el equipo de prueba el 20 de diciembre de 2026.</span></div>
+<div class="numero"><b>5,34 s</b><span>de audio generado en la muestra en portugués.</span></div>
+<div class="numero"><b>41,8 ms</b><span>desde el primer bloque de volumen alto del WAV inyectado hasta detener la reproducción instrumentada.</span></div>
+<div class="numero"><b>40,03 s</b><span>desde el último bloque de volumen alto hasta el primer bloque de respuesta, con ambos motores locales iniciados en frío.</span></div>
+<p class="sub">Prueba con Whisper, Chatterbox y eco el 20 de diciembre de 2026. No se midió la latencia acústica.</p>
+</div>
+<p class="sub" style="font-size:.93rem">Documentación oficial: <a href="https://docs.fish.audio/features/duplex-api">Fish Duplex</a>, <a href="https://support.google.com/gemini/answer/15274899">Gemini Live</a> y <a href="https://developers.openai.com/api/docs/guides/realtime-conversations">OpenAI Realtime</a>.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Preguntas antes de empezar</h2>
+<div class="faq">
+<details><summary>¿Necesito saber programar?</summary><p>Puedes leer la guía y pedirle ayuda a tu IA de terminal para la primera prueba.</p></details>
+<details><summary>¿El kit es gratis?</summary><p>Sí. Los servicios de voz independientes tienen sus propias condiciones.</p></details>
+<details><summary>¿Se interrumpe con el micrófono abierto?</summary><p>El modo en vivo capta el sonido del micrófono. Haz la primera prueba con audífonos para reducir el eco.</p></details>
+<details><summary>¿Puedo usar la voz de otra persona?</summary><p>Usa voces de la biblioteca. Para copiar la voz de otra persona, pídele su consentimiento explícito antes de usar sus grabaciones.</p></details>
+<details><summary>¿Puedo hacer una prueba sin clave?</summary><p>Sí. El entorno de prueba simulado usa archivos y componentes locales.</p></details>
+<details><summary>¿Y si la interrupción llega demasiado pronto?</summary><p>Haz la prueba con audífonos, ajusta el umbral y repite la misma frase antes de cambiar el tiempo mínimo de detección.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>¿Qué corregirías antes de que tu bot termine de responder?</h2>
+<p>La guía y el kit Voz que Escuta están gratis en inema.club, directamente en internet.</p>
+<div class="cta"><a class="btn" href="#jeitos">Ver un enlace</a></div>
+<p class="tresv"><a href="#passos">Hoja de ruta</a> · <a href="https://github.com/inematds/voz-que-escuta/blob/main/PLAYBOOK.md">Construir desde cero (manual)</a> · <a href="https://github.com/inematds/voz-que-escuta">El kit en GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Voz que Escuta · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/voz-que-escuta" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='voz-que-escuta-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "data": "2026-12-20T01:30:26-03:00",
+  "entrada": "wav",
+  "motores": "inemavox",
+  "agente": "eco",
+  "limiar": 0.025,
+  "limite_s": 15,
+  "quadro_ms": 20,
+  "playback": "subprocesso PCM sem saída de som",
+  "acustica": "não medida",
+  "deteccao_ms": 39.612,
+  "corte_ms": 41.799,
+  "cancelamento_ms": 2.187,
+  "fim": "fim",
+  "fechamento_ms": 400.456,
+  "texto_pronto_ms": 18700.487,
+  "resposta_ms": 40028.964,
+  "apos_fechamento_ms": 39628.509
+}
