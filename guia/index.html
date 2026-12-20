@@ -389,7 +389,7 @@
 <p class="sub">As cenas mostram onde acontece a escuta. Use a tabela para decidir o primeiro teste.</p>
 <div class="jeitos-l">
 <article class="jeito-l">
-<div class="scan voz-part onda" data-cena="3"><div class="ctl"><span>Interrupção no protótipo local</span><button data-btn="" type="button">Pausar</button></div><div class="linha" data-at="0"><b>▂ ▃ ▅ ▇ ▆ ▃</b> Seu áudio entra</div><div class="linha" data-at="1">■ A reprodução é cortada</div><div class="linha" data-at="2">● O bot recebe a correção</div></div>
+<div class="scan voz-part onda" data-cena="3"><div class="ctl"><span>Interrupção no protótipo local</span><button data-btn="" type="button">Pausar</button></div><div class="linha" data-at="0"><b class="graf" aria-hidden="true">▂ ▃ │</b> Seu microfone fica abaixo do limiar</div><div class="linha" data-at="1"><b class="graf" aria-hidden="true">▅ ▆ ▇</b> Três quadros altos passam do limiar (RMS 0,025)</div><div class="linha" data-at="2"><b class="graf" aria-hidden="true">■</b> O leitor PCM parou em 41,8 ms</div></div>
 <div class="jl-txt">
 <p class="num">Caminho 1</p>
 <h3>Rodar no computador</h3>
@@ -400,7 +400,7 @@
 </div>
 </article>
 <article class="jeito-l">
-<div class="scan voz-part app" data-cena="3"><div class="ctl"><span>Conversa no celular</span><button data-btn="" type="button">Pausar</button></div><div class="linha" data-at="0">▯ O app abre a conversa</div><div class="linha" data-at="1">✦ O app responde</div><div class="linha" data-at="2">↳ Você interrompe falando</div></div>
+<div class="scan voz-part app" data-cena="3"><div class="ctl"><span>Conversa no celular</span><button data-btn="" type="button">Pausar</button></div><div class="linha" data-at="0">✦ O app responde por voz</div><div class="linha" data-at="1">● Você fala com a opção de interrupção ligada</div><div class="linha" data-at="2">↳ A conversa muda para a sua correção</div></div>
 <div class="jl-txt">
 <p class="num">Caminho 2</p>
 <h3>Conversar no app</h3>
@@ -411,7 +411,7 @@
 </div>
 </article>
 <article class="jeito-l">
-<div class="scan voz-part api" data-cena="3"><div class="ctl"><span>Áudio por API</span><button data-btn="" type="button">Pausar</button></div><div class="linha" data-at="0">↑ O cliente envia o áudio</div><div class="linha" data-at="1">⇄ O serviço detecta a troca de turno</div><div class="linha" data-at="2">↓ A resposta chega em áudio</div></div>
+<div class="scan voz-part api" data-cena="3"><div class="ctl"><span>Áudio por API</span><button data-btn="" type="button">Pausar</button></div><div class="linha" data-at="0">↑ Fish recebe texto para falar</div><div class="linha" data-at="1">↓ O primeiro áudio chega em 400,8 ms</div><div class="linha" data-at="2">✕ A segunda fala gera reply.interrupted</div></div>
 <div class="jl-txt">
 <p class="num">Caminho 3</p>
 <h3>Integrar por API</h3>
@@ -424,13 +424,8 @@
 </div>
 <div class="tabela-wrap">
 <table class="tabela">
-<thead><tr><th></th><th>Local</th><th>App</th><th>API</th></tr></thead>
-<tbody>
-<tr><th>Quando escolher</th><td>para medir o corte e ajustar o limiar no seu computador</td><td>para experimentar a interrupção na hora</td><td>para embutir a conversa no seu produto</td></tr>
-<tr><th>Onde roda</th><td>no seu computador</td><td>no app do fornecedor</td><td>no serviço de voz e no seu cliente</td></tr>
-<tr><th>O que fazer</th><td>usar a bancada antes do microfone</td><td>abrir Live e tentar corrigir uma frase</td><td>estimar consumo e testar com áudio curto</td></tr>
-</tbody>
-</table>
+<thead><tr><th></th><th>Local</th><th><a href="https://support.google.com/gemini/answer/15274899">Gemini Live</a></th><th><a href="https://docs.fish.audio/features/duplex-api">Fish Duplex</a></th><th><a href="https://developers.openai.com/api/docs/guides/realtime-conversations">OpenAI Realtime</a></th></tr></thead><tbody><tr><th>O que exige</th><td>Linux, NumPy, inemavox</td><td>App Gemini, conta e dispositivo compatíveis</td><td>Chave e crédito Fish, WebSocket e seu agente</td><td>Chave OpenAI e cliente de áudio</td></tr><tr><th>Custo</th><td>Sem cobrança de API no modo local</td><td>Disponibilidade e limites do app/plano · <a href="https://one.google.com/about/google-ai-plans/">Google AI</a></td><td>US$ 1 por hora de sessão</td><td>Cobrança por consumo conforme o modelo</td></tr><tr><th>Medição</th><td>Bancada: corte em 41,8 ms</td><td>Não testado pelo INEMA</td><td>400,8 ms do texto ao primeiro áudio, com evento de interrupção</td><td>Não testado pelo INEMA</td></tr></tbody>
+</table><p class="sub">Fontes oficiais conferidas em 20/12/2026.</p>
 </div>
 </div></section>
 
@@ -544,8 +539,7 @@
 <div class="numero"><b>5,34 s</b><span>de áudio produzido na amostra em português.</span></div>
 <div class="numero"><b>41,8 ms</b><span>até encerrar a reprodução instrumentada após o primeiro quadro alto, com áudio WAV injetado.</span></div>
 <div class="numero"><b>40,03 s</b><span>do último quadro alto ao primeiro bloco da resposta, com os motores locais iniciados a frio.</span></div>
-<p class="sub">Bancada com Whisper, Chatterbox e eco em 20/12/2026. Sem medição acústica.</p>
-</div>
+</div><p class="sub">Bancada com Whisper, Chatterbox e eco em 20/12/2026. Sem medição acústica.</p>
 <p class="sub" style="font-size:.93rem">Documentação oficial: <a href="https://docs.fish.audio/features/duplex-api">Fish Duplex</a>, <a href="https://support.google.com/gemini/answer/15274899">Gemini Live</a> e <a href="https://developers.openai.com/api/docs/guides/realtime-conversations">OpenAI Realtime</a>.</p>
 </div></section>
 
@@ -565,7 +559,7 @@
 <section class="fecho"><div class="wrap">
 <h2>Que correção você faria antes de seu bot terminar a resposta?</h2>
 <p>O guia e o kit Voz que Escuta estão grátis no inema.club, direto na internet.</p>
-<div class="cta"><a class="btn" href="#jeitos">Conferir um link</a></div>
+<div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a></div>
 <p class="tresv"><a href="#passos">Roadmap</a> · <a href="https://github.com/inematds/voz-que-escuta/blob/main/PLAYBOOK.md">Construir do zero (playbook)</a> · <a href="https://github.com/inematds/voz-que-escuta">O kit no GitHub</a></p>
 </div></section>
 
