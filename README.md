@@ -12,6 +12,8 @@ Você pode interromper a resposta no meio da frase e fazer uma correção. O pro
 
 O kit Python e o playbook estão aqui. A trilha de aprendizado está no [guia PT/EN/ES](https://inematds.github.io/voz-que-escuta/guia/).
 
+Vídeo curto (Short): [O agente ouviu a correção?](https://www.youtube.com/watch?v=Ydqg7GL7_kY)
+
 ## O processo, do início ao fim
 
 Na raiz do kit, use Linux, Python 3.11 ou superior e NumPy. A bancada padrão dispensa placa de som, chaves, GPU e modelos.

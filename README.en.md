@@ -12,6 +12,8 @@ You can interrupt a response mid-sentence and make a correction. The prototype l
 
 The Python kit and playbook are here. The learning path is in the [PT/EN/ES guide](https://inematds.github.io/voz-que-escuta/guia/).
 
+Short video: [Did the agent hear the correction?](https://www.youtube.com/watch?v=Ydqg7GL7_kY) (in Portuguese)
+
 ## The process from start to finish
 
 From the kit’s root directory, use Linux, Python 3.11 or later, and NumPy. The default benchmark runs without a sound card, API keys, a GPU, or models.
