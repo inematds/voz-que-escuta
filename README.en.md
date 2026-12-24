@@ -14,6 +14,26 @@ The Python kit and playbook are here. The learning path is in the [PT/EN/ES guid
 
 Short video: [Did the agent hear the correction?](https://www.youtube.com/watch?v=Ydqg7GL7_kY) (in Portuguese)
 
+## What’s in the kit
+
+This kit helps you test a voice bot that accepts corrections while it’s still talking, measure how it reacts in a test setup, and choose between an app, an API, and running the program locally. Here’s what you get:
+
+**The main pieces**
+
+- **[Live conversation with interruption](voz.py)**: stops the response when it detects loud sound, records your correction until the pause, and responds. Requires a microphone, headphones, and local voice engines.
+- **[Test setup](voz.py)**: injects an audio file, cuts off the response in progress, and shows the timings in milliseconds, without measuring the microphone or the speaker.
+- **[Decision guide](voz.py)**: shows four paths across app, API, and running the program locally, with what each one requires and official links.
+- **[Volume-based speech detector](audio.py)**: detects the start of speech and the pause from the sound's energy. It doesn't recognize who is speaking and may react to noise.
+- **[Voice and agent control](processos.py)**: ends the interrupted response and connects the local voice engines. The agent repeats what you said or, if you choose, uses Claude.
+- **[Fish Audio trial](fish_test.py)**: generates speech with a ready-made voice and tests interruption with recorded audio. Requires an internet connection and an authorized Fish Audio key.
+
+**What's included**
+
+- **[Build playbook (in Portuguese)](PLAYBOOK.md)**: teaches you to build the test setup starting from an empty folder, with commands, troubleshooting, and a prompt for Codex or Claude Code.
+- **[Sample simulated measurement](medicao.json)**: shows the timings from a run with a synthetic tone and a simulated response, to compare with your own.
+- **[Measurement with local voice engines](medicao-real.json)**: shows the timings from a run with recorded speech, with transcription and voice generated on your machine, without measuring sound in the room.
+- **[Automated tests](test_voz.py)**: check the detector, the timing limits, and the interruption using stand-in programs, with no microphone or voice engines.
+
 ## The process from start to finish
 
 From the kit’s root directory, use Linux, Python 3.11 or later, and NumPy. The default benchmark runs without a sound card, API keys, a GPU, or models.

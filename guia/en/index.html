@@ -291,7 +291,7 @@
     <span class="sep" aria-hidden="true">-</span>
     <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
   </span>
-  <nav class="menu" aria-label="Sections"><a href="#jeitos">3 ways</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a><a href="#prova">Measured</a></nav>
+  <nav class="menu" aria-label="Sections"><a href="#jeitos">3 ways</a><a href="#importantes">Questions</a><a href="#kit">What’s in the kit</a><a href="#comecar">In practice</a><a href="#prova">Measured</a></nav>
   <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
 </div></div>
 
@@ -321,7 +321,7 @@
 <main>
 
 <section id="resumo"><div class="wrap"><div class="col">
-<p class="kicker">In one sentence</p>
+<p class="kicker">What this kit is for</p>
 <p class="frase"><strong>You want to correct the bot while it’s still talking.</strong> This free kit gives you three things:</p>
 <ul class="tres-j">
 <li>a local prototype that uses microphone audio levels to detect when you interrupt;</li>
@@ -492,6 +492,34 @@
 <li><div><strong>Filtering out all background noise</strong><span>A sustained spike in noise can interrupt speech even when you don’t mean to interrupt.</span></div></li>
 <li><div><strong>Matching response times on every device</strong><span>Response times vary with the device, network, and speech engines.</span></div></li>
 <li><div><strong>Copying a voice</strong><span>The examples use ready-made voices with consent.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<p class="kicker">What’s in the kit</p>
+<h2>Everything you get, in one list</h2>
+<p class="sub">This kit helps you test a voice bot that accepts corrections while it’s still talking, measure how it reacts in a test setup, and choose between an app, an API, and running the program locally. You get everything in the list below. The kit is free and runs on Linux with Python and NumPy; real voice, Claude, and Fish Audio are optional and have their own requirements.</p>
+<div class="duas">
+<div class="bloco">
+<h3>The main pieces</h3>
+<ul class="lista sim">
+<li><div><strong>Live conversation with interruption</strong><span>stops the response when it detects loud sound, records your correction until the pause, and responds. Requires a microphone, headphones, and local voice engines.</span></div></li>
+<li><div><strong>Test setup</strong><span>injects an audio file, cuts off the response in progress, and shows the timings in milliseconds, without measuring the microphone or the speaker.</span></div></li>
+<li><div><strong>Decision guide</strong><span>shows four paths across app, API, and running the program locally, with what each one requires and official links.</span></div></li>
+<li><div><strong>Volume-based speech detector</strong><span>detects the start of speech and the pause from the sound's energy. It doesn't recognize who is speaking and may react to noise.</span></div></li>
+<li><div><strong>Voice and agent control</strong><span>ends the interrupted response and connects the local voice engines. The agent repeats what you said or, if you choose, uses Claude.</span></div></li>
+<li><div><strong>Fish Audio trial</strong><span>generates speech with a ready-made voice and tests interruption with recorded audio. Requires an internet connection and an authorized Fish Audio key.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What's included</h3>
+<ul class="lista sim">
+<li><div><strong>Build playbook (in Portuguese)</strong><span>teaches you to build the test setup starting from an empty folder, with commands, troubleshooting, and a prompt for Codex or Claude Code.</span></div></li>
+<li><div><strong>Sample simulated measurement</strong><span>shows the timings from a run with a synthetic tone and a simulated response, to compare with your own.</span></div></li>
+<li><div><strong>Measurement with local voice engines</strong><span>shows the timings from a run with recorded speech, with transcription and voice generated on your machine, without measuring sound in the room.</span></div></li>
+<li><div><strong>Automated tests</strong><span>check the detector, the timing limits, and the interruption using stand-in programs, with no microphone or voice engines.</span></div></li>
 </ul>
 </div>
 </div>

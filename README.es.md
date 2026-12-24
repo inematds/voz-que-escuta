@@ -14,6 +14,26 @@ Aquí encontrarás el kit de Python y el playbook. El itinerario de aprendizaje 
 
 Video corto (Short): [¿El agente escuchó la corrección?](https://www.youtube.com/watch?v=Ydqg7GL7_kY) (en portugués)
 
+## Qué incluye el kit
+
+Este kit te ayuda a probar un bot de voz que acepta correcciones en medio de la respuesta, medir su reacción en un entorno de pruebas y elegir entre una app, una API y la ejecución local. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Conversación en vivo con interrupción](voz.py)**: detiene la respuesta cuando detecta un sonido fuerte, graba la corrección hasta la pausa y responde. Requiere micrófono, audífonos y motores de voz locales.
+- **[Entorno de pruebas de medición](voz.py)**: inyecta un audio, corta la respuesta en curso y muestra los tiempos en milisegundos, sin medir el micrófono ni el altavoz.
+- **[Guía para elegir](voz.py)**: muestra cuatro caminos, entre app, API y ejecución local, con lo que exige cada uno y enlaces oficiales.
+- **[Detector de voz por volumen](audio.py)**: detecta el inicio y la pausa de la voz por la energía del sonido. No reconoce quién habla y puede reaccionar al ruido.
+- **[Control de la voz y del agente](processos.py)**: finaliza la respuesta interrumpida y conecta los motores de voz locales. El agente repite lo que dijiste o, si lo eliges, usa Claude.
+- **[Prueba con Fish Audio](fish_test.py)**: genera una frase con una voz predefinida y prueba la interrupción con audio grabado. Requiere internet y una clave de Fish Audio autorizada.
+
+**Lo que viene incluido**
+
+- **[Playbook de construcción (en portugués)](PLAYBOOK.md)**: enseña a armar el entorno de pruebas desde una carpeta vacía, con comandos, solución de errores y un prompt para Codex o Claude Code.
+- **[Medición simulada de ejemplo](medicao.json)**: muestra los tiempos de una ejecución con tono sintético y respuesta simulada, para comparar con la tuya.
+- **[Medición con motores de voz locales](medicao-real.json)**: muestra los tiempos de una ejecución con voz grabada, transcripción y voz generadas en la computadora, sin medir el sonido en el ambiente.
+- **[Pruebas automáticas](test_voz.py)**: verifica el detector, los tiempos límite y la interrupción con componentes simulados, sin micrófono ni motores de voz.
+
 ## El proceso, de principio a fin
 
 Desde la raíz del kit, usa Linux, Python 3.11 o superior y NumPy. El banco de pruebas predeterminado funciona sin tarjeta de sonido, claves, GPU ni modelos.

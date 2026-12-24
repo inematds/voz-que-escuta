@@ -291,7 +291,7 @@
     <span class="sep" aria-hidden="true">-</span>
     <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
   </span>
-  <nav class="menu" aria-label="Seções"><a href="#jeitos">3 caminhos</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a></nav>
+  <nav class="menu" aria-label="Seções"><a href="#jeitos">3 caminhos</a><a href="#importantes">Questões</a><a href="#kit">O que vem no kit</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a></nav>
   <span class="lang" aria-label="Idioma"><a class="on" aria-current="true" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
 </div></div>
 
@@ -324,7 +324,7 @@
 
 
 <section id="resumo"><div class="wrap"><div class="col">
-<p class="kicker">Em uma frase</p>
+<p class="kicker">Para que serve este kit</p>
 <p class="frase"><strong>Você quer corrigir o bot enquanto ele ainda está falando.</strong> Este kit gratuito traz três coisas:</p>
 <ul class="tres-j">
 <li>um protótipo local com interrupção por energia de áudio;</li>
@@ -495,6 +495,34 @@
 <li><div><strong>Filtrar todo ruído ambiente</strong><span>um pico persistente pode interromper a fala mesmo sem intenção.</span></div></li>
 <li><div><strong>Replicar os tempos em qualquer máquina</strong><span>o dispositivo, a rede e os motores de fala mudam o tempo observado.</span></div></li>
 <li><div><strong>Copiar uma voz</strong><span>os exemplos usam vozes prontas, com respeito ao consentimento.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<p class="kicker">O que vem no kit</p>
+<h2>Tudo o que você recebe, em uma lista</h2>
+<p class="sub">Este kit serve para você testar um bot de voz que aceita correção no meio da fala, medir a reação dele em bancada e escolher entre app, API e execução local. Para isso, você recebe tudo o que está na lista abaixo. O kit é grátis e roda no Linux com Python e NumPy; voz real, Claude e Fish Audio são opcionais e têm exigências próprias.</p>
+<div class="duas">
+<div class="bloco">
+<h3>As peças principais</h3>
+<ul class="lista sim">
+<li><div><strong>Conversa ao vivo com interrupção</strong><span>para a resposta quando detecta som alto, grava a correção até a pausa e responde. Pede microfone, fones e motores locais.</span></div></li>
+<li><div><strong>Bancada de medição</strong><span>injeta um áudio, corta a resposta em andamento e mostra os tempos em milissegundos, sem medir microfone nem alto-falante.</span></div></li>
+<li><div><strong>Mapa de escolha</strong><span>mostra quatro caminhos, entre app, API e execução local, com o que cada um exige e links oficiais.</span></div></li>
+<li><div><strong>Detector de fala por volume</strong><span>percebe o início e a pausa da fala pela energia do som. Não reconhece quem fala e pode reagir a ruído.</span></div></li>
+<li><div><strong>Controle da voz e do agente</strong><span>encerra a resposta interrompida e liga os motores de voz locais. O agente repete sua fala ou, se você escolher, usa o Claude.</span></div></li>
+<li><div><strong>Ensaio com Fish Audio</strong><span>gera uma fala com voz pronta e testa a interrupção com áudio gravado. Exige internet e chave Fish Audio autorizada.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O que vem junto</h3>
+<ul class="lista sim">
+<li><div><strong>Playbook de construção</strong><span>ensina a montar a bancada desde a pasta vazia, com comandos, solução de erros e um prompt para Codex ou Claude Code.</span></div></li>
+<li><div><strong>Medição simulada de exemplo</strong><span>mostra os tempos de uma rodada com tom sintético e resposta simulada, para comparar com a sua.</span></div></li>
+<li><div><strong>Medição com motores de voz locais</strong><span>mostra os tempos de uma rodada com fala gravada, transcrição e voz geradas na máquina, sem medir o som no ambiente.</span></div></li>
+<li><div><strong>Testes automáticos</strong><span>confere o detector, os prazos e a interrupção com programas substitutos, sem microfone nem motores de voz.</span></div></li>
 </ul>
 </div>
 </div>

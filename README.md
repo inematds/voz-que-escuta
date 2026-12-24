@@ -14,6 +14,26 @@ O kit Python e o playbook estão aqui. A trilha de aprendizado está no [guia PT
 
 Vídeo curto (Short): [O agente ouviu a correção?](https://www.youtube.com/watch?v=Ydqg7GL7_kY)
 
+## O que vem no kit
+
+Este kit serve para você testar um bot de voz que aceita correção no meio da fala, medir a reação dele em bancada e escolher entre app, API e execução local. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Conversa ao vivo com interrupção](voz.py)**: para a resposta quando detecta som alto, grava a correção até a pausa e responde. Pede microfone, fones e motores locais.
+- **[Bancada de medição](voz.py)**: injeta um áudio, corta a resposta em andamento e mostra os tempos em milissegundos, sem medir microfone nem alto-falante.
+- **[Mapa de escolha](voz.py)**: mostra quatro caminhos, entre app, API e execução local, com o que cada um exige e links oficiais.
+- **[Detector de fala por volume](audio.py)**: percebe o início e a pausa da fala pela energia do som. Não reconhece quem fala e pode reagir a ruído.
+- **[Controle da voz e do agente](processos.py)**: encerra a resposta interrompida e liga os motores de voz locais. O agente repete sua fala ou, se você escolher, usa o Claude.
+- **[Ensaio com Fish Audio](fish_test.py)**: gera uma fala com voz pronta e testa a interrupção com áudio gravado. Exige internet e chave Fish Audio autorizada.
+
+**O que vem junto**
+
+- **[Playbook de construção](PLAYBOOK.md)**: ensina a montar a bancada desde a pasta vazia, com comandos, solução de erros e um prompt para Codex ou Claude Code.
+- **[Medição simulada de exemplo](medicao.json)**: mostra os tempos de uma rodada com tom sintético e resposta simulada, para comparar com a sua.
+- **[Medição com motores de voz locais](medicao-real.json)**: mostra os tempos de uma rodada com fala gravada, transcrição e voz geradas na máquina, sem medir o som no ambiente.
+- **[Testes automáticos](test_voz.py)**: confere o detector, os prazos e a interrupção com programas substitutos, sem microfone nem motores de voz.
+
 ## O processo, do início ao fim
 
 Na raiz do kit, use Linux, Python 3.11 ou superior e NumPy. A bancada padrão dispensa placa de som, chaves, GPU e modelos.
