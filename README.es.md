@@ -14,6 +14,14 @@ Aquí encontrarás el kit de Python y el playbook. El itinerario de aprendizaje 
 
 Video corto (Short): [¿El agente escuchó la corrección?](https://www.youtube.com/watch?v=Ydqg7GL7_kY) (en portugués)
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos. El entorno de pruebas estándar corre en tu Linux, sin clave ni cobro por uso. La voz real requiere micrófono, audífonos y motores locales. Claude es opcional y requiere suscripción. En Fish Audio, también opcional, la voz de prueba usa un modelo gratuito; la conversación en tiempo real gasta crédito.
+
+- **🧠 IA:** Solo si eliges Claude como agente: responde al texto de lo que dijiste y gasta el límite de tu plan. Por defecto, el eco solo repite lo que dijiste.
+- **⚙️ Programa, sin IA:** El detector de voz, el corte de la respuesta, el entorno de pruebas y los tests corren en la computadora. Con la voz real, la transcripción y la voz también son locales y no gastan tu plan.
+- **🔌 Servicio externo:** Fish Audio es opcional y exige una clave. La voz de prueba usa un modelo gratuito. La conversación en tiempo real gasta crédito: US$ 1 por hora de sesión (verificado el 20/12/2026).
+
 ## Qué incluye el kit
 
 Este kit te ayuda a probar un bot de voz que acepta correcciones en medio de la respuesta, medir su reacción en un entorno de pruebas y elegir entre una app, una API y la ejecución local. Para eso, recibes lo siguiente:

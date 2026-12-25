@@ -14,6 +14,14 @@ The Python kit and playbook are here. The learning path is in the [PT/EN/ES guid
 
 Short video: [Did the agent hear the correction?](https://www.youtube.com/watch?v=Ydqg7GL7_kY) (in Portuguese)
 
+## How much it costs
+
+The guide and the kit are free. The default test setup runs on your Linux computer, with no key and no usage charges. Real voice requires a microphone, headphones, and local voice engines. Claude is optional and requires a subscription. With Fish Audio, also optional, the test speech uses a free model; the real-time conversation uses credit.
+
+- **🧠 AI:** Only if you choose Claude as the agent: it responds to the text of what you said and uses your plan's limit. By default, the echo just repeats what you said.
+- **⚙️ Software, no AI:** The speech detector, response cutoff, test setup, and tests all run on your computer. With real voice, transcription and speech are also local and don't use your plan.
+- **🔌 External service:** Fish Audio is optional and requires a key. The test speech uses a free model. The real-time conversation uses credit: $1 per session hour (checked on 12/20/2026).
+
 ## What’s in the kit
 
 This kit helps you test a voice bot that accepts corrections while it’s still talking, measure how it reacts in a test setup, and choose between an app, an API, and running the program locally. Here’s what you get:

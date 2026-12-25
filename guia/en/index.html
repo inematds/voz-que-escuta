@@ -473,6 +473,29 @@
 </div>
 </div></section>
 
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<p class="kicker">How much it costs</p>
+<h2>What’s free and what uses AI</h2>
+<p class="sub">The guide and the kit are free. The default test setup runs on your Linux computer, with no key and no usage charges. Real voice requires a microphone, headphones, and local voice engines. Claude is optional and requires a subscription. With Fish Audio, also optional, the test speech uses a free model; the real-time conversation uses credit.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 AI</h3><p>Only if you choose Claude as the agent: it responds to the text of what you said and uses your plan's limit. By default, the echo just repeats what you said.</p></div>
+<div class="cu-c"><h3>⚙️ Software, no AI</h3><p>The speech detector, response cutoff, test setup, and tests all run on your computer. With real voice, transcription and speech are also local and don't use your plan.</p></div>
+<div class="cu-c"><h3>🔌 External service</h3><p>Fish Audio is optional and requires a key. The test speech uses a free model. The real-time conversation uses credit: $1 per session hour (checked on 12/20/2026).</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Step</th><th>Who does it</th><th>What it uses</th><th>Where to change the model</th></tr>
+<tr><td data-l="Step">Compare an app, an API, and running the program locally</td><td data-l="Who does it">🙋 you</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">doesn't use a model</td></tr>
+<tr><td data-l="Step">Run the tests and the test setup with simulated sound</td><td data-l="Who does it">⚙️ program</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">doesn't use a model</td></tr>
+<tr><td data-l="Step">Transcribe what you say on your computer</td><td data-l="Who does it">⚙️ local voice engine</td><td data-l="What it uses">free</td><td data-l="Where to change the model"><code>--whisper</code></td></tr>
+<tr><td data-l="Step">Respond by repeating what you said (default)</td><td data-l="Who does it">⚙️ program</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">doesn't use a model</td></tr>
+<tr><td data-l="Step">Respond with Claude (optional)</td><td data-l="Who does it">🧠 Claude</td><td data-l="What it uses">your plan's limit</td><td data-l="Where to change the model"><code>--agente claude</code> turns on Claude; the kit doesn't set the model, so your Claude Code default applies</td></tr>
+<tr><td data-l="Step">Speak the response on your computer</td><td data-l="Who does it">⚙️ local voice engine</td><td data-l="What it uses">free</td><td data-l="Where to change the model">hardcoded</td></tr>
+<tr><td data-l="Step">Generate a test speech with Fish Audio (optional)</td><td data-l="Who does it">🔌 Fish Audio</td><td data-l="What it uses">free on the test model</td><td data-l="Where to change the model">hardcoded</td></tr>
+<tr><td data-l="Step">Test real-time interruption with Fish Audio (optional)</td><td data-l="Who does it">🔌 Fish Audio</td><td data-l="What it uses">Fish Audio credit: $1 per session hour</td><td data-l="Where to change the model">hardcoded</td></tr>
+</table></div>
+<p class="cu-n">The Fish Audio price was checked on 12/20/2026; check the current price on the official website. The key is read from the <code>FISH_AUDIO_API_KEY</code> environment variable, and <code>python3 fish_test.py saldo</code> shows your credit; power and equipment aren't included in the cost.</p>
+</div></section>
+
 <section id="precisa"><div class="wrap">
 <p class="kicker">Using the kit locally</p>
 <h2>What you need to get started</h2>

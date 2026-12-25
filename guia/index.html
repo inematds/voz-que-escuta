@@ -476,6 +476,29 @@
 </div>
 </div></section>
 
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<p class="kicker">Quanto custa</p>
+<h2>O que é grátis e o que gasta IA</h2>
+<p class="sub">O guia e o kit são gratuitos. A bancada padrão roda no seu Linux, sem chave nem cobrança por uso. Voz real pede microfone, fones e motores locais. Claude é opcional e pede assinatura. Na Fish Audio, também opcional, a fala de teste usa modelo gratuito; a conversa em tempo real gasta crédito.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA</h3><p>Só se você escolher o Claude como agente: ele responde ao texto da sua fala e gasta o limite do seu plano. No padrão, o eco só repete o que você disse.</p></div>
+<div class="cu-c"><h3>⚙️ Programa, sem IA</h3><p>Detector de fala, corte da resposta, bancada e testes rodam no computador. Na voz real, a transcrição e a fala também são locais e não gastam plano.</p></div>
+<div class="cu-c"><h3>🔌 Serviço externo</h3><p>Fish Audio é opcional e exige chave. A fala de teste usa um modelo gratuito. A conversa em tempo real gasta crédito: US$ 1 por hora de sessão (conferido em 20/12/2026).</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quem faz</th><th>O que gasta</th><th>Onde se troca o modelo</th></tr>
+<tr><td data-l="Etapa">Comparar app, API e execução local</td><td data-l="Quem faz">🙋 você</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Rodar os testes e a bancada com som simulado</td><td data-l="Quem faz">⚙️ programa</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Transcrever sua fala no computador</td><td data-l="Quem faz">⚙️ motor de voz local</td><td data-l="O que gasta">grátis</td><td data-l="Onde se troca o modelo"><code>--whisper</code></td></tr>
+<tr><td data-l="Etapa">Responder repetindo sua fala (padrão)</td><td data-l="Quem faz">⚙️ programa</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Responder com o Claude (opcional)</td><td data-l="Quem faz">🧠 Claude</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo"><code>--agente claude</code> liga o Claude; o kit não define o modelo e vale o padrão do seu Claude Code</td></tr>
+<tr><td data-l="Etapa">Falar a resposta no computador</td><td data-l="Quem faz">⚙️ motor de voz local</td><td data-l="O que gasta">grátis</td><td data-l="Onde se troca o modelo">fixo no código</td></tr>
+<tr><td data-l="Etapa">Gerar uma fala de teste com a Fish Audio (opcional)</td><td data-l="Quem faz">🔌 Fish Audio</td><td data-l="O que gasta">grátis no modelo do teste</td><td data-l="Onde se troca o modelo">fixo no código</td></tr>
+<tr><td data-l="Etapa">Testar a interrupção em tempo real com a Fish Audio (opcional)</td><td data-l="Quem faz">🔌 Fish Audio</td><td data-l="O que gasta">crédito da Fish Audio: US$ 1 por hora de sessão</td><td data-l="Onde se troca o modelo">fixo no código</td></tr>
+</table></div>
+<p class="cu-n">O preço da Fish Audio foi conferido em 20/12/2026; confira o atual no site oficial. A chave é lida da variável <code>FISH_AUDIO_API_KEY</code> do ambiente, e <code>python3 fish_test.py saldo</code> mostra seu crédito; energia e equipamento ficam fora da conta.</p>
+</div></section>
+
 <section id="precisa"><div class="wrap">
 <p class="kicker">Para usar o kit local</p>
 <h2>O que você precisa para começar</h2>

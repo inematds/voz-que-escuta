@@ -14,6 +14,14 @@ O kit Python e o playbook estão aqui. A trilha de aprendizado está no [guia PT
 
 Vídeo curto (Short): [O agente ouviu a correção?](https://www.youtube.com/watch?v=Ydqg7GL7_kY)
 
+## Quanto custa
+
+O guia e o kit são gratuitos. A bancada padrão roda no seu Linux, sem chave nem cobrança por uso. Voz real pede microfone, fones e motores locais. Claude é opcional e pede assinatura. Na Fish Audio, também opcional, a fala de teste usa modelo gratuito; a conversa em tempo real gasta crédito.
+
+- **🧠 IA:** Só se você escolher o Claude como agente: ele responde ao texto da sua fala e gasta o limite do seu plano. No padrão, o eco só repete o que você disse.
+- **⚙️ Programa, sem IA:** Detector de fala, corte da resposta, bancada e testes rodam no computador. Na voz real, a transcrição e a fala também são locais e não gastam plano.
+- **🔌 Serviço externo:** Fish Audio é opcional e exige chave. A fala de teste usa um modelo gratuito. A conversa em tempo real gasta crédito: US$ 1 por hora de sessão (conferido em 20/12/2026).
+
 ## O que vem no kit
 
 Este kit serve para você testar um bot de voz que aceita correção no meio da fala, medir a reação dele em bancada e escolher entre app, API e execução local. Para isso, você recebe:
